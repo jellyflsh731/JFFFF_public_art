@@ -1,37 +1,41 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>多模板辨識網站</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>多模板辨識網站（修正版）</title>
 <style>
-body { font-family:sans-serif; text-align:center; }
-video, canvas { border:1px solid #ccc; margin:10px; }
-button { font-size:16px; padding:8px 16px; margin-top:10px; }
+  body { font-family:sans-serif; text-align:center; padding:12px; }
+  video, canvas { border:1px solid #ccc; margin:10px; max-width:90vw; height:auto; }
+  button { font-size:16px; padding:8px 16px; margin-top:10px; }
+  #log { white-space:pre-wrap; text-align:left; max-width:90vw; margin:8px auto; background:#f7f7f7; padding:8px; border-radius:6px;}
 </style>
 </head>
 <body>
-<h1>多模板辨識網站</h1>
+  <h1>多模板辨識網站（修正版）</h1>
 
-<video id="video" width="300" height="300" autoplay playsinline muted></video>
-<br>
-<button id="snap">拍照辨識</button>
-<br>
-<canvas id="canvas" width="300" height="300" style="display:none;"></canvas>
-<p id="result">等待 OpenCV.js 載入...</p>
+  <video id="video" width="300" height="300" autoplay playsinline muted></video>
+  <br>
+  <button id="snap">拍照辨識</button>
+  <br>
+  <!-- 改為顯示 canvas，方便你確認拍到的影像 -->
+  <canvas id="canvas" width="300" height="300"></canvas>
+  <p id="result">等待 OpenCV.js 載入...</p>
 
-<!-- 多個模板圖案 -->
-<img id="template1" src="template1.png" style="display:none;">
-<img id="template2" src="template2.png" style="display:none;">
-<img id="template3" src="template3.png" style="display:none;">
-<img id="template4" src="template4.png" style="display:none;">
-<img id="template5" src="template5.png" style="display:none;">
-<img id="template6" src="template6.png" style="display:none;">
-<img id="template7" src="template7.png" style="display:none;">
+  <div id="log"></div>
 
-<!-- OpenCV.js -->
-<script async src="https://docs.opencv.org/4.x/opencv.js" type="text/javascript"></script>
-<script src="script.js"></script>
+  <!-- 多個模板圖案，請確保檔名與 repo 相同（大小寫敏感） -->
+  <img id="template1" src="template1.png" style="display:none;">
+  <img id="template2" src="template2.png" style="display:none;">
+  <img id="template3" src="template3.png" style="display:none;">
+  <img id="template4" src="template4.png" style="display:none;">
+  <img id="template5" src="template5.png" style="display:none;">
+  <img id="template6" src="template6.png" style="display:none;">
+  <img id="template7" src="template7.png" style="display:none;">
+
+  <!-- 請注意：這裡不要使用 async 屬性（確保 script.js 在 opencv.js 定義 cv 全域後執行） -->
+  <script src="https://docs.opencv.org/4.x/opencv.js" type="text/javascript"></script>
+  <script src="script.js"></script>
 </body>
 </html>
 
